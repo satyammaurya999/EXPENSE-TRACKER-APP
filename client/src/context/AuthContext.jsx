@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }) => {
       toast.success("Account created");
       return data.user;
     } catch (error) {
-      toast.error(error.response?.data?.message || "Registration failed");
+      toast.error(error.response?.data?.message || error.message || "Registration failed. Check API connection.");
       throw error;
     } finally {
       setLoading(false);
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
       toast.success("Welcome back");
       return data.user;
     } catch (error) {
-      toast.error(error.response?.data?.message || "Login failed");
+      toast.error(error.response?.data?.message || error.message || "Login failed. Check API connection.");
       throw error;
     } finally {
       setLoading(false);
@@ -62,3 +62,4 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
+

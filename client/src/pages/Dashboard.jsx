@@ -32,7 +32,7 @@ const Dashboard = () => {
         <StatCard icon={Wallet} label="Current balance" value={formatCurrency(summary.balance)} tone="gold" />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-6">
         <section className="card p-5 transition duration-300 hover:shadow-soft">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">Monthly activity overview</h2>
           <div className="mt-4 h-80">
@@ -63,3 +63,4 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+

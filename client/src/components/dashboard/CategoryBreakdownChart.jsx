@@ -19,7 +19,7 @@ const CustomTooltip = ({ active, payload }) => {
     <div className="rounded-lg border border-slate-200 bg-white/95 px-4 py-3 shadow-soft backdrop-blur dark:border-slate-700 dark:bg-slate-950/95">
       <p className="text-sm font-bold text-slate-900 dark:text-white">{item.name}</p>
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        {formatCurrency(item.value)} â€¢ {item.percent.toFixed(1)}%
+        {formatCurrency(item.value)} • {item.percent.toFixed(1)}%
       </p>
     </div>
   );
@@ -69,7 +69,7 @@ const CategoryBreakdownChart = ({ data }) => {
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-mint">Insights</p>
-            <h2 className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">Category breakdown</h2>
+            <h2 className="mt-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white">Category breakdown</h2>
           </div>
           <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
             <Layers3 size={21} />
@@ -93,7 +93,7 @@ const CategoryBreakdownChart = ({ data }) => {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-mint">Insights</p>
-          <h2 className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">Category breakdown</h2>
+          <h2 className="mt-1 text-lg font-extrabold leading-none text-slate-900 dark:text-white">Category breakdown</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Spending mix by category with totals and contribution share.
           </p>
@@ -112,9 +112,9 @@ const CategoryBreakdownChart = ({ data }) => {
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="relative mx-auto flex h-72 w-full max-w-sm items-center justify-center rounded-lg border border-slate-200 bg-slate-50/80 p-4 shadow-inner dark:border-slate-800 dark:bg-slate-950/35">
+        <div className="relative mx-auto flex h-80 w-full max-w-md items-center justify-center overflow-visible rounded-lg border border-slate-200 bg-slate-50/80 p-5 shadow-inner transition duration-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950/35">
           <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
+            <PieChart margin={{ top: 16, right: 16, bottom: 16, left: 16 }}>
               <defs>
                 {CATEGORY_COLORS.map((color, index) => (
                   <linearGradient key={color.solid} id={`categoryGradient${index}`} x1="0" y1="0" x2="1" y2="1">
@@ -127,26 +127,26 @@ const CategoryBreakdownChart = ({ data }) => {
                 data={chartData}
                 dataKey="value"
                 nameKey="name"
-                innerRadius="62%"
-                outerRadius="84%"
-                paddingAngle={chartData.length > 1 ? 4 : 1}
-                cornerRadius={10}
+                innerRadius="68%"
+                outerRadius="88%"
+                paddingAngle={chartData.length > 1 ? 5 : 1}
+                cornerRadius={12}
                 isAnimationActive
                 animationDuration={900}
                 stroke="rgba(255,255,255,0.72)"
-                strokeWidth={2}
+                strokeWidth={1.5}
               >
                 {chartData.map((entry, index) => (
                   <Cell key={entry.name} fill={`url(#categoryGradient${index % CATEGORY_COLORS.length})`} />
                 ))}
               </Pie>
-              <Tooltip content={<CustomTooltip />} wrapperStyle={{ zIndex: 60, outline: "none" }} />
+              <Tooltip content={<CustomTooltip />} allowEscapeViewBox={{ x: true, y: true }} wrapperStyle={{ zIndex: 60, outline: "none" }} />
             </PieChart>
           </ResponsiveContainer>
           <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-            <div className="rounded-full border border-slate-200 bg-white/85 px-5 py-4 text-center shadow-soft backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total</p>
-              <p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{formatCurrency(total)}</p>
+            <div className="text-center">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Total</p>
+              <p className="mt-1 text-2xl font-extrabold leading-none text-slate-900 drop-shadow-sm dark:text-white">{formatCurrency(total)}</p>
             </div>
           </div>
         </div>
@@ -162,3 +162,5 @@ const CategoryBreakdownChart = ({ data }) => {
 };
 
 export default CategoryBreakdownChart;
+
+
