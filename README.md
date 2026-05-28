@@ -1,117 +1,162 @@
-# Personal Finance Tracker
+# 🏗️ Advanced System Architecture
 
-A complete MERN stack personal finance application with JWT authentication, transaction management, custom categories, dashboard analytics, dark mode, responsive layouts, and CSV export.
+```mermaid
+graph TB
 
-## Tech Stack
+    subgraph Client Side
+        A[User Browser]
+        B[React.js Frontend]
+        C[Context API State Management]
+        D[Axios API Layer]
+        E[Recharts Analytics]
+    end
 
-- Frontend: React, Vite, Tailwind CSS, React Router, Axios, Recharts
-- Backend: Node.js, Express.js, Mongoose
-- Database: MongoDB
-- Auth: JWT in an HTTP-only cookie and bcrypt password hashing
+    subgraph Server Side
+        F[Express.js REST API]
+        G[JWT Authentication Middleware]
+        H[Controllers]
+        I[Business Logic Layer]
+        J[MongoDB Models]
+    end
 
-## Project Structure
+    subgraph Database Layer
+        K[(MongoDB Atlas)]
+    end
 
-```text
-.
-├── client
-│   ├── src
-│   │   ├── api
-│   │   ├── components
-│   │   ├── context
-│   │   ├── hooks
-│   │   ├── pages
-│   │   ├── styles
-│   │   └── utils
-│   └── package.json
-└── server
-    ├── src
-    │   ├── config
-    │   ├── controllers
-    │   ├── middleware
-    │   ├── models
-    │   ├── routes
-    │   └── utils
-    └── package.json
+    A --> B
+    B --> C
+    C --> D
+    D --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
 ```
 
-## Backend Setup
+---
 
-```bash
-cd server
-npm install
-cp .env.example .env
-npm run dev
+# 📐 UML Diagrams
+
+## 1️⃣ Use Case Diagram
+
+```mermaid
+graph LR
+
+    User((User))
+
+    User --> A[Register Account]
+    User --> B[Login]
+    User --> C[Add Transaction]
+    User --> D[Edit Transaction]
+    User --> E[Delete Transaction]
+    User --> F[View Dashboard]
+    User --> G[Filter Transactions]
+    User --> H[Export CSV]
+    User --> I[Manage Categories]
 ```
 
-Update `server/.env`:
+---
 
-```env
-PORT=5001
-MONGO_URI=mongodb://127.0.0.1:27017/personal-finance-tracker
-JWT_SECRET=replace-with-a-long-random-secret
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
+## 2️⃣ Class Diagram
+
+```mermaid
+classDiagram
+
+    class User {
+        +String name
+        +String email
+        +String password
+        +Date createdAt
+    }
+
+    class Transaction {
+        +ObjectId userId
+        +String title
+        +Number amount
+        +String type
+        +String category
+        +String note
+        +Date date
+    }
+
+    class Category {
+        +ObjectId userId
+        +String categoryName
+    }
+
+    User "1" --> "Many" Transaction
+    User "1" --> "Many" Category
 ```
 
-## Frontend Setup
+---
 
-```bash
-cd client
-npm install
-cp .env.example .env
-npm run dev
+## 3️⃣ Authentication Flow Diagram
+
+```mermaid
+sequenceDiagram
+
+    participant User
+    participant Frontend
+    participant Backend
+    participant Database
+
+    User->>Frontend: Enter Login Credentials
+    Frontend->>Backend: POST /login
+    Backend->>Database: Verify User
+    Database-->>Backend: User Found
+    Backend-->>Frontend: JWT Token
+    Frontend-->>User: Login Successful
 ```
 
-Update `client/.env` if your API is not running on port `5000`:
+---
 
-```env
-VITE_API_URL=http://localhost:5001/api
+## 4️⃣ Transaction Workflow Diagram
+
+```mermaid
+flowchart LR
+
+    A[User Adds Transaction]
+    B[Frontend Validation]
+    C[Send API Request]
+    D[Backend Controller]
+    E[MongoDB Database]
+    F[Update Dashboard]
+
+    A --> B --> C --> D --> E --> F
 ```
 
-## API Endpoints
+---
 
-Authentication:
+## 5️⃣ Database ER Diagram
 
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
+```mermaid
+erDiagram
 
-Transactions:
+    USER ||--o{ TRANSACTION : creates
+    USER ||--o{ CATEGORY : owns
 
-- `GET /api/transactions`
-- `POST /api/transactions`
-- `PUT /api/transactions/:id`
-- `DELETE /api/transactions/:id`
-- `GET /api/transactions/summary`
+    USER {
+        string id
+        string name
+        string email
+        string password
+    }
 
-Categories:
+    TRANSACTION {
+        string id
+        string userId
+        number amount
+        string title
+        string type
+        string category
+        string note
+        date date
+    }
 
-- `GET /api/categories`
-- `POST /api/categories`
-
-## Features
-
-- Register and login with JWT authentication
-- Password hashing with bcrypt
-- HTTP-only JWT cookie with backend bearer-token fallback
-- Protected backend and frontend routes
-- Add, edit, delete, filter, search, and export transactions
-- Default categories plus custom categories
-- Dashboard totals, monthly spending chart, and category expense chart
-- Responsive sidebar layout
-- Dark mode support
-- Toast notifications, loading states, and validation
-
-## Running Locally
-
-1. Start MongoDB locally or use a MongoDB Atlas connection string.
-2. Start the backend from `server`.
-3. Start the frontend from `client`.
-4. Open `http://localhost:5173`.
-
-## Production Notes
-
-- Use a strong `JWT_SECRET`.
-- Set `CLIENT_URL` to your deployed frontend origin.
-- Configure MongoDB Atlas network access for deployed environments.
-- Serve the Vite build from a static host or behind the Express app if desired.
+    CATEGORY {
+        string id
+        string userId
+        string categoryName
+    }
+```
