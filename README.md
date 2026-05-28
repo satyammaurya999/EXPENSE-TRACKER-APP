@@ -504,10 +504,6 @@ Add analytics screenshot here.
 * Passionate about scalable web applications
 * Interested in backend systems and modern UI engineering
 
-### 🌐 Portfolio
-
-https://codesatyam.in
-
 ### 💼 GitHub
 
 https://github.com/satyammaurya999
